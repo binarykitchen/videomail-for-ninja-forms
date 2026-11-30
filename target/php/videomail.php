@@ -1,7 +1,7 @@
 <?php
 final class NF_Videomail {
 
-  const VERSION = '14.0.1';
+  const VERSION = '15.0.0';
   const PREFIX = 'NF_Videomail';
 
   private static $instance;
