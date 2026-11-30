@@ -149,9 +149,13 @@ const VideomailFieldController = Marionette.Object.extend({
     this.videomailClient.show();
   },
 
-  // needed to get the videomail key which is required before
-  // submitting to the videomail server
-  onPreview: function (key) {
+  // The client can re-show an existing preview without a new key.
+  onPreview: function (params) {
+    const key = params?.key;
+    if (!key) {
+      return;
+    }
+
     this.fieldModel.set("videomail-key", key);
     this.fieldModel.set("value", key);
 
