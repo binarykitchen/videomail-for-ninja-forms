@@ -218,7 +218,7 @@ test("preview and going back update required validation and errors", () => {
   controller.loadVideomailClient();
   assert.equal(controller.validateRequired(null, field), false);
   assert.equal(channel("fields").requests.at(-1)[0], "add:error");
-  clients[0].events.PREVIEW("recording-key");
+  clients[0].events.PREVIEW({ key: "recording-key", width: 320 });
   assert.equal(field.get("value"), "recording-key");
   assert.equal(controller.validateRequired(null, field), "recording-key");
   assert.deepEqual(channel("fields").requests.at(-1), [
@@ -230,6 +230,20 @@ test("preview and going back update required validation and errors", () => {
   assert.equal(field.get("videomail-key"), null);
   assert.equal(controller.validateVideomail(), false);
   assert.equal(channel("fields").requests.at(-1)[0], "add:error");
+});
+
+test("showing a replay without a new key preserves the recording", () => {
+  const { controller, field, channel, clients } = registered({
+    "videomail-key": "recording-key",
+    value: "recording-key",
+  });
+  controller.loadVideomailClient();
+
+  clients[0].events.PREVIEW();
+
+  assert.equal(field.get("value"), "recording-key");
+  assert.equal(controller.validateVideomail(), "recording-key");
+  assert.deepEqual(channel("fields").requests, []);
 });
 
 for (const [recorded, submitted, errors, shouldUpload] of [
