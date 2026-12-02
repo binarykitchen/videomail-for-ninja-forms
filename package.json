@@ -54,7 +54,7 @@
     "release": "node scripts/release.js"
   },
   "dependencies": {
-    "videomail-client": "17.0.0"
+    "videomail-client": "17.0.2"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -64,7 +64,7 @@
     "cssnano": "9.9.0",
     "esbuild": "0.28.2",
     "eslint": "10.16.0",
-    "globals": "17.14.0",
+    "globals": "17.15.0",
     "gulp": "5.0.1",
     "gulp-zip": "6.1.0",
     "nib": "1.2.0",
