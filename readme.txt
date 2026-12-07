@@ -3,7 +3,7 @@ Contributors: michael.heuberger, kbjohnson90
 Tags: video, email, recorder, sign language
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 15.0.1
+Stable tag: 15.1.0
 Requires PHP: 8.1.0
 Donate link: https://videomail.io/faq
 License: CC0-1.0
@@ -71,6 +71,21 @@ To get help, just use any of these contacts at [https://binarykitchen.com](https
 2. Once you have assembled a form and preview it, any browser will ask for webcam access first.
 
 == Changelog ==
+
+= 15.1.0 (7 Dec 2026) =
+
+**Improvement**
+* Record from an elevator with poor connectivity? It now reconnects gently.
+* Now we allow very long recordings beyond 20 minutes and more.
+* Supporting landscape/portrait modes for mobiles
+* The countdown comes with a new, funky animation ;)
+
+**Change:**
+* The countdown only starts when there is connectivity
+
+**Bugfix:**
+- The space bar key is back working
+- iPads are now treated like mobiles, not desktops
 
 = 15.0.1 (2 Dec 2026) =
 
