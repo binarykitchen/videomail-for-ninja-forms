@@ -1,38 +1,5 @@
 # A set of files you probably don’t want in your WordPress.org distribution
 
-node_modules
-yarn-error.log
-.DS_Store
-Thumbs.db
-.git
-env
-dist
-src
-.distignore
-.gitignore
-.gitmodules
-gulpfile.js
-LICENSE
-package.json
-README.md
-TODO.md
-yarn.lock
-package-lock.json
-scripts
-tests
-docs
-videomail-for-ninja-forms.code-workspace
-.github
-.eslintignore
-.eslintrc.js
-eslint.config.js
-.nvmrc
-.prettierrc
-prettier.config.js
+node_modules yarn-error.log .DS_Store Thumbs.db .git env dist src .distignore .gitignore .gitmodules gulpfile.js LICENSE package.json README.md TODO.md yarn.lock package-lock.json scripts tests docs videomail-for-ninja-forms.code-workspace .github .eslintignore .eslintrc.js eslint.config.js .nvmrc .prettierrc prettier.config.js
 
-# Developer-only files that every site would otherwise download. assets/ holds the banner,
-# icon and screenshots: the release workflow sends those to SVN's assets/ via ASSETS_DIR.
-.vscode
-AGENTS.md
-assets
-examples
+.vscode AGENTS.md assets examples

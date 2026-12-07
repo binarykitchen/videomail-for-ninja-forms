@@ -276,6 +276,13 @@ class NF_Videomail_Fields_Videomail extends NF_Abstracts_Field {
 
   private function enqueueScripts() {
     wp_enqueue_style(
+      'nf-videomail-client',
+      NF_Videomail::$cssUrl . 'videomail-client-min.css',
+      array(),
+      NF_Videomail::VERSION
+    );
+
+    wp_enqueue_style(
       'nf-videomail-main',
       NF_Videomail::$cssUrl . 'main-min.css',
       array(),

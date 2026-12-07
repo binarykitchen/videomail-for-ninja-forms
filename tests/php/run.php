@@ -304,7 +304,10 @@ test_case('loads assets only while Ninja Forms renders a Videomail field', funct
   same(false, isset($GLOBALS['calls']['wp_enqueue_style']));
   $localize = registered_filter('ninja_forms_localize_field_settings_videomail');
   same('Video', call_user_func($localize, array('label' => 'Video'))['label']);
-  same(NF_Videomail::VERSION, $GLOBALS['calls']['wp_enqueue_style'][0][3]);
+  same('nf-videomail-client', $GLOBALS['calls']['wp_enqueue_style'][0][0]);
+  same(NF_Videomail::$cssUrl . 'videomail-client-min.css', $GLOBALS['calls']['wp_enqueue_style'][0][1]);
+  same('nf-videomail-main', $GLOBALS['calls']['wp_enqueue_style'][1][0]);
+  same(NF_Videomail::VERSION, $GLOBALS['calls']['wp_enqueue_style'][1][3]);
   same(NF_Videomail::$jsUrl . 'videomail-client/index-min.js', $GLOBALS['calls']['wp_register_script'][0][1]);
   same(array('nf-front-end', 'nf-videomail-client'), $GLOBALS['calls']['wp_enqueue_script'][0][2]);
   same(NF_Videomail::VERSION, $GLOBALS['calls']['wp_enqueue_script'][0][3]);
