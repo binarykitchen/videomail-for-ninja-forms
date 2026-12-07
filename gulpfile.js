@@ -22,6 +22,11 @@ const videomailClientOutput = path.join(
   "videomail-client",
   "index-min.js",
 );
+const videomailClientCssOutput = path.join(
+  targetDirectory,
+  "css",
+  "videomail-client-min.css",
+);
 
 function getDevelopmentServerOptions() {
   const { values } = parseArgs({
@@ -67,11 +72,24 @@ async function bundle() {
   });
 }
 
-async function copyVideomailClient() {
-  await mkdir(path.dirname(videomailClientOutput), { recursive: true });
+async function bundleVideomailClient() {
+  await esbuild({
+    entryPoints: ["videomail-client/no-inline-styles"],
+    outfile: videomailClientOutput,
+    bundle: true,
+    format: "iife",
+    globalName: "VideomailClient",
+    target: "es2019",
+    minify: true,
+    legalComments: "none",
+  });
+}
+
+async function copyVideomailClientCss() {
+  await mkdir(path.dirname(videomailClientCssOutput), { recursive: true });
   await copyFile(
-    "node_modules/videomail-client/dist/umd/index.js",
-    videomailClientOutput,
+    "node_modules/videomail-client/dist/no-inline-styles/esm/index.css",
+    videomailClientCssOutput,
   );
 }
 
@@ -138,7 +156,10 @@ function zip() {
     .pipe(dest("dist"));
 }
 
-const build = series(clean, parallel(css, bundle, copyVideomailClient, copyPhp));
+const build = series(
+  clean,
+  parallel(css, bundle, bundleVideomailClient, copyVideomailClientCss, copyPhp),
+);
 const watch = series(build, start, watchSources);
 
 export { build, clean, watch, zip };
