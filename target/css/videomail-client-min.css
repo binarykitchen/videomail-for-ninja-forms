@@ -61,12 +61,12 @@
   }
 
   20% {
-    opacity: 1;
+    opacity: .55;
   }
 
   100% {
     opacity: 0;
-    transform: scale(2.6);
+    transform: scale(1.8);
   }
 }
 
@@ -116,97 +116,14 @@
   }
 }
 
-.videomail .visuals {
-  position: relative;
-}
-
-.videomail .visuals video.replay {
-  width: 100%;
-  height: 100%;
-}
-
-.videomail .visuals > video.cameraPreviewSource {
-  opacity: 0;
-}
-
-.videomail .visuals > canvas.cameraPreviewCanvas {
-  z-index: 1;
-  border-radius: inherit;
-  object-fit: contain;
-  pointer-events: none;
-  background: #e4e7e7;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-}
-
-.videomail .visuals.fixedAspectRatio > video, .videomail .visuals.fixedAspectRatio > .notifier {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-}
-
-.videomail .visuals.fixedAspectRatio > video {
-  object-fit: contain;
-  min-height: 100%;
-  max-height: 100%;
-}
-
-.videomail .visuals.fixedAspectRatio > .notifier {
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-}
-
 .videomail .visuals.countingDown > video, .videomail .visuals.countingDown > canvas {
-  filter: blur(4px) brightness(.7);
+  filter: blur(1.5px) brightness(.7);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .videomail .visuals > video, .videomail .visuals > canvas {
+  .videomail .visuals.countingDown > video, .videomail .visuals.countingDown > canvas {
     transition: filter .6s ease-out;
   }
-}
-
-.videomail .recordTimer, .videomail .recordNote, .videomail .recordLimitNote, .videomail .pausedHeader, .videomail .pausedHint {
-  height: auto;
-  margin: 0;
-}
-
-.videomail .recordTimer, .videomail .recordNote, .videomail .recordLimitNote, .videomail .paused, .videomail .facingMode, .videomail noscript {
-  z-index: 100;
-  position: absolute;
-}
-
-.videomail .recordTimer, .videomail .recordNote, .videomail .recordLimitNote, .videomail .pausedHeader, .videomail .pausedHint, .videomail noscript {
-  font-weight: bold;
-}
-
-.videomail .paused, .videomail noscript {
-  width: 100%;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.videomail .pausedHeader, .videomail .pausedHint {
-  text-align: center;
-  letter-spacing: 4px;
-  text-shadow: -2px 0 #fff, 0 2px #fff, 2px 0 #fff, 0 -2px #fff;
-}
-
-.videomail .pausedHeader {
-  opacity: .9;
-  font-size: 460%;
-}
-
-.videomail .pausedHint {
-  font-size: 150%;
 }
 
 .videomail .countdown {
@@ -272,16 +189,16 @@
   .videomail .countdownDigit:after {
     content: "";
     opacity: 0;
-    border: .035em solid #eb9369e6;
+    border: .025em solid #eb93698c;
     border-radius: 50%;
     width: 1.2em;
     height: 1.2em;
     margin: -.6em 0 0 -.6em;
-    animation: .7s cubic-bezier(.2, .6, .3, 1) .25s countdownShockwave;
+    animation: .7s cubic-bezier(.3, .7, .4, 1) .25s countdownShockwave;
     position: absolute;
     top: 50%;
     left: 50%;
-    box-shadow: 0 0 .12em #ea4b2acc, inset 0 0 .12em #ea4b2acc;
+    box-shadow: 0 0 .08em #ea4b2a66, inset 0 0 .08em #ea4b2a66;
   }
 
   .videomail .countdownDigit.leaving {
@@ -293,14 +210,166 @@
   }
 }
 
+.videomail .notifier {
+  color: #fff;
+  text-align: center;
+  overflow-wrap: anywhere;
+  z-index: 101;
+  box-sizing: border-box;
+  background-color: #1b2027;
+  border-radius: .75rem;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  padding: .75rem;
+  display: flex;
+  position: relative;
+  overflow: auto;
+  box-shadow: 0 3px 16px #0000003d;
+}
+
+.videomail .notifier:before, .videomail .notifier:after {
+  content: "";
+  flex: 1 0 0;
+}
+
+.videomail .notifier > .notifierMessage, .videomail .notifier > .explanation {
+  flex-shrink: 0;
+}
+
+.videomail .notifier.entertain {
+  background-color: #0000;
+}
+
+.videomail .notifier.entertain .notifierMessage, .videomail .notifier.entertain .explanation {
+  color: #fff;
+  text-align: center;
+  overflow-wrap: anywhere;
+  background-color: #1b2027;
+  border-radius: .75rem;
+  padding: .35rem .7rem;
+  box-shadow: 0 3px 16px #0000003d;
+}
+
+.videomail .visuals.fixedAspectRatio > .notifier, .videomail .visuals.provisionalFrame > .notifier {
+  border-radius: inherit;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.videomail .paused, .videomail noscript {
+  color: #fff;
+  text-align: center;
+  overflow-wrap: anywhere;
+  z-index: 100;
+  box-sizing: border-box;
+  pointer-events: none;
+  background-color: #1b2027eb;
+  border-radius: .75rem;
+  width: max-content;
+  max-width: calc(100% - 1.5rem);
+  padding: .5rem .8rem;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 3px 16px #0000003d;
+}
+
+.videomail .paused {
+  opacity: .9;
+}
+
+.videomail .notifier .notifierMessage, .videomail .notifier .explanation, .videomail .paused .pausedHeader, .videomail .paused .pausedHint {
+  height: auto;
+  color: inherit;
+  letter-spacing: normal;
+  white-space: pre-line;
+  margin: 0;
+  font-family: inherit;
+}
+
+.videomail .notifier .notifierMessage, .videomail .paused .pausedHeader {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.videomail .notifier .explanation, .videomail .paused .pausedHint {
+  max-width: 36ch;
+  font-size: .9375rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.videomail .paused .pausedHint {
+  margin-top: .2rem;
+}
+
+.videomail .visuals {
+  position: relative;
+}
+
+.videomail .visuals video.replay {
+  width: 100%;
+  height: 100%;
+}
+
+.videomail .visuals > video.cameraPreviewSource {
+  opacity: 0;
+}
+
+.videomail .visuals > canvas.cameraPreviewCanvas {
+  z-index: 1;
+  border-radius: inherit;
+  object-fit: contain;
+  pointer-events: none;
+  background: #e4e7e7;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.videomail .visuals.fixedAspectRatio > video {
+  object-fit: contain;
+  min-height: 100%;
+  max-height: 100%;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.videomail video.userMedia {
+  background-color: #3232321a;
+}
+
+.videomail .recordNote, .videomail .recordLimitNote {
+  z-index: 100;
+  height: auto;
+  margin: 0;
+  font-weight: bold;
+  position: absolute;
+}
+
 .videomail .facingMode {
   box-sizing: border-box;
   color: #fff;
   text-align: center;
   z-index: 10;
-  background: #1e1e1ed9;
+  background: #0a0a0ae6;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   min-width: 44px;
   min-height: 44px;
   padding: 6px 8px;
@@ -308,6 +377,7 @@
   font-size: 30px;
   line-height: 1;
   transition: background-color .2s;
+  position: absolute;
   bottom: 10px;
   right: 10px;
 }
@@ -322,39 +392,73 @@
   outline: 2px solid;
 }
 
-.videomail .recordTimer, .videomail .recordNote {
+.videomail .recordNote, .videomail .recordTimer {
   color: #00d814;
   opacity: .9;
-  background: #0a0a0acc;
-  padding: .3em .4em;
-  font-family: monospace;
-  transition: all 1s;
+  background: #0a0a0ae6;
+  font-size: 18px;
+  line-height: 1.4;
   right: .7em;
 }
 
-.videomail .recordTimer.near, .videomail .recordNote.near {
+.videomail .recordNote.near, .videomail .recordTimer.near {
   color: #eb9369;
 }
 
-.videomail .recordTimer.nigh, .videomail .recordNote.nigh {
+.videomail .recordNote.nigh, .videomail .recordTimer.nigh {
   color: #ea4b2a;
 }
 
-.videomail .recordTimer {
-  top: .7em;
+.videomail .recordTimer, .videomail .recordNote:before {
+  text-shadow: 0 0 .55em #00d81473;
+}
+
+.videomail .recordTimer.near, .videomail .recordNote.near:before {
+  text-shadow: 0 0 .55em #eb936973;
+}
+
+.videomail .recordTimer.nigh, .videomail .recordNote.nigh:before {
+  text-shadow: 0 0 .55em #ea4b2a73;
 }
 
 .videomail .recordNote {
-  top: 3.6em;
+  text-align: center;
+  padding: 0;
+  font-family: monospace;
+  top: 2.5em;
 }
 
 .videomail .recordNote:before {
   content: "REC";
+  padding: 0 .5em;
+  font-size: .65em;
+  transition: all 1s;
+  display: block;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .videomail .recordNote:before {
     animation: 1s infinite blink;
+  }
+}
+
+.videomail .recordTimer {
+  z-index: 100;
+  font-variant-numeric: tabular-nums;
+  border-radius: 6px;
+  margin: 0;
+  padding: 0 .36em;
+  font-family: ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, sans-serif;
+  font-weight: 750;
+  position: absolute;
+  top: .7em;
+}
+
+@supports (text-box: trim-both cap alphabetic) {
+  .videomail .recordTimer, .videomail .recordNote:before {
+    text-box: trim-both cap alphabetic;
+    padding-block-start: calc(.7em - .5cap);
+    padding-block-end: calc(.7em - .5cap);
   }
 }
 
@@ -373,15 +477,6 @@
   padding: .3em .4em;
 }
 
-.videomail .notifier {
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-.videomail .notifier .notifierMessage, .videomail .notifier .explanation {
-  white-space: pre-line;
-}
-
 .videomail .radioGroup {
   display: block;
 }
@@ -392,9 +487,5 @@
 
 .videomail video {
   margin-bottom: 0;
-}
-
-.videomail video.userMedia {
-  background-color: #3232321a;
 }
 
