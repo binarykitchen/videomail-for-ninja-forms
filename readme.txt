@@ -75,7 +75,7 @@ To get help, just use any of these contacts at [https://binarykitchen.com](https
 = 16.0.1 (10 Dec 2026) =
 
 **Bugfixes:**
-* Upon connnection failures, it does not lock the form anymore but you may reconnect
+* Upon connection failures, it does not lock the form anymore but you may reconnect
 * You still can continue recording while taking screenshots
 
 = 16.0.0 (8 Dec 2026) =
@@ -87,7 +87,7 @@ To get help, just use any of these contacts at [https://binarykitchen.com](https
 **Bugfixes:**
 - The entertaining animations are back in
 - The REC badge is back in
-- Corrected poistions of error messages
+- Corrected positions of error messages
 
 = 15.1.1 (7 Dec 2026) =
 
