@@ -109,7 +109,10 @@ async function css() {
   const sourceFile = "src/styl/main.styl";
   const source = await readFile(sourceFile, "utf8");
   const compiledCss = await compileStylus(source, sourceFile);
-  const result = await postcss([autoprefixer(), cssnano()]).process(compiledCss, {
+  const result = await postcss([
+    autoprefixer(),
+    cssnano({ browserslist: { query: "defaults" } }),
+  ]).process(compiledCss, {
     from: sourceFile,
     to: cssOutput,
     map: { inline: false },

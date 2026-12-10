@@ -3,7 +3,7 @@ Contributors: michael.heuberger, kbjohnson90
 Tags: video, email, recorder, sign language
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 16.0.0
+Stable tag: 16.0.1
 Requires PHP: 8.1.0
 Donate link: https://videomail.io/faq
 License: CC0-1.0
@@ -71,6 +71,12 @@ To get help, just use any of these contacts at [https://binarykitchen.com](https
 2. Once you have assembled a form and preview it, any browser will ask for webcam access first.
 
 == Changelog ==
+
+= 16.0.1 (10 Dec 2026) =
+
+**Bugfixes:**
+* Upon connnection failures, it does not lock the form anymore but you may reconnect
+* You still can continue recording while taking screenshots
 
 = 16.0.0 (8 Dec 2026) =
 
