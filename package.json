@@ -54,11 +54,11 @@
     "release": "node scripts/release.js"
   },
   "dependencies": {
-    "videomail-client": "17.3.0"
+    "videomail-client": "17.4.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@inquirer/prompts": "8.8.1",
+    "@inquirer/prompts": "9.0.0",
     "autoprefixer": "10.7.1",
     "browser-sync": "3.0.4",
     "cssnano": "9.9.0",
